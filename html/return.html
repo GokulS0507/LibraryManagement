@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Return Book | Library</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Return Page - 2026 Modern UI */
+        .return-container {
+            max-width: 500px;
+            margin: 5rem auto;
+            padding: 3rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .return-container h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Library
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="catalogue.html">Catalogue</a></li>
+                    <li><a href="borrow.html">Borrow</a></li>
+                    <li><a href="return.html">Return</a></li>
+                    <li><a href="recommend.html">Recommend</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="return-container">
+            <h2>Return a Book</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Please enter book details to process the return.
+            </p>
+            <form id="return-form">
+                <div class="form-group">
+                    <label for="book-id">Book Accession Number (ID)</label>
+                    <input type="number" id="book-id" placeholder="e.g. 1" required>
+                </div>
+                <div class="form-group">
+                    <label for="borrower-id">Borrower Name (Optional)</label>
+                    <input type="text" id="borrower-id" placeholder="e.g. John Doe">
+                </div>
+                <button type="submit" class="btn-borrow-submit"
+                    style="width: 100%; padding: 1rem; background: var(--primary-color); color: #fff; border-radius: 8px; font-weight: 600;">Process
+                    Return</button>
+            </form>
+        </div>
+
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Active Loans</h2>
+        </div>
+        <div class="dashboard-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Borrower</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="loans-table-body">
+                    <!-- Dynamic -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loans = getLoans();
+            const loansTableBody = document.getElementById('loans-table-body');
+
+            if (loans.length === 0) {
+                loansTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem; color: var(--text-muted);">No active loans found.</td></tr>';
+            } else {
+                loansTableBody.innerHTML = loans.map(loan => `
+                    <tr>
+                        <td>${loan.bookTitle}</td>
+                        <td>${loan.borrower}</td>
+                        <td>${loan.issueDate}</td>
+                        <td>${loan.dueDate}</td>
+                        <td><span class="status-badge status-borrowed">Borrowed</span></td>
+                    </tr>
+                `).join('');
+            }
+        });
+
+        const returnForm = document.getElementById('return-form');
+        const modal = document.getElementById('confirm-modal');
+        const displayId = document.getElementById('display-book-id');
+        let currentReturnId = null;
+
+        returnForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const bookId = document.getElementById('book-id').value;
+            const books = getBooks();
+            const book = books.find(b => b.id == bookId);
+
+            if (!book || book.status !== 'Borrowed') {
+                alert('This book is not currently marked as borrowed. Please check the ID.');
+                return;
+            }
+
+            if (confirm(`Are you sure you want to process the return for "${book.title}"?`)) {
+                removeLoan(bookId);
+                alert('Return processed successfully! The book status has been updated.');
+                window.location.reload();
+            }
+        });
+    </script>
+</body>
+
+</html>

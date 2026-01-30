@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library | Modern Library Management</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Homepage specific styles - 2026 Modern UI */
+        .hero {
+            padding: 8rem 0 6rem;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(6, 182, 212, 0.03) 50%, rgba(249, 115, 22, 0.02) 100%);
+            text-align: center;
+            border-radius: 0 0 60px 60px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.03) 0%, transparent 50%);
+            animation: float 10s ease-in-out infinite;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--text-main) 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .search-container {
+            max-width: 650px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 1.25rem 2.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--border-color);
+            background: var(--card-bg-solid);
+            box-shadow: var(--shadow-md);
+            font-size: 1.1rem;
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+
+        .search-container input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+
+        .search-container input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 5rem 0 2.5rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .section-header a {
+            color: var(--primary-light);
+            font-weight: 600;
+            padding: 0.5rem 1.25rem;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .section-header a:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .book-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Dashboard Stats - Combined */
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+
+        .dashboard-stats .stat-card:nth-child(1) {
+            animation: fadeInUp 0.5s ease-out 0.1s backwards;
+        }
+
+        .dashboard-stats .stat-card:nth-child(2) {
+            animation: fadeInUp 0.5s ease-out 0.2s backwards;
+        }
+
+        .dashboard-stats .stat-card:nth-child(3) {
+            animation: fadeInUp 0.5s ease-out 0.3s backwards;
+        }
+
+        .dashboard-stats .stat-card:nth-child(4) {
+            animation: fadeInUp 0.5s ease-out 0.4s backwards;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .dashboard-table-container {
+            animation: fadeInUp 0.6s ease-out 0.3s backwards;
+            margin-bottom: 3rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="index.html" class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Library
+                </a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="html/catalogue.html">Catalogue</a></li>
+                    <li><a href="html/borrow.html">Borrow</a></li>
+                    <li><a href="html/return.html">Return</a></li>
+                    <li><a href="html/recommend.html">Recommend</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Discover Your Next Great Adventure</h1>
+            <p>Access thousands of books, journals, and digital resources from anywhere. Your journey to knowledge
+                starts here.</p>
+            <div class="search-container">
+                <input type="text" id="home-search" placeholder="Search by title, author, or ISBN...">
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Dashboard Stats Section -->
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Library Overview</h2>
+        </div>
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Books</h3>
+                <div id="total-books-count" class="value">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--secondary-color);">
+                <h3>Issued Books</h3>
+                <div id="issued-books-count" class="value">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--danger);">
+                <h3>Available</h3>
+                <div id="available-books-count" class="value">0</div>
+            </div>
+            <div class="stat-card" style="border-left-color: var(--success);">
+                <h3>New Members</h3>
+                <div class="value">48</div>
+            </div>
+        </div>
+
+        <!-- New Arrivals Section -->
+        <div class="section-header">
+            <h2>New Arrivals</h2>
+            <a href="html/catalogue.html">View All →</a>
+        </div>
+        <div class="book-grid" id="new-arrivals-grid">
+            <!-- Dynamic Injection -->
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo" style="color: #fff; margin-bottom: 1.5rem;">Library</div>
+                    <p>Elevating your reading experience with a modern touch. Explore, learn, and grow with us.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="html/catalogue.html">Book Catalogue</a></li>
+                        <li><a href="html/borrow.html">Borrow Book</a></li>
+                        <li><a href="html/return.html">Return Book</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 Library. All rights reserved. Built with Passion.
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const books = getBooks();
+            const loans = getLoans();
+
+            // Populate Dashboard Stats
+            document.getElementById('total-books-count').textContent = books.length;
+            document.getElementById('issued-books-count').textContent = loans.length;
+            document.getElementById('available-books-count').textContent = books.filter(b => b.status === 'Available').length;
+
+            // Populate New Arrivals
+            const newArrivalsGrid = document.getElementById('new-arrivals-grid');
+            books.filter(b => b.newArrival).forEach(book => {
+                newArrivalsGrid.innerHTML += createBookCard(book, true); // Added true for root path
+            });
+        });
+    </script>
+</body>
+
+</html>

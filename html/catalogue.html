@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue | Library</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Catalogue Page - 2026 Modern UI */
+        .catalogue-header {
+            margin-top: 4rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .catalogue-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .catalogue-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .catalogue-controls {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s ease-out 0.2s backwards;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg-solid);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.1);
+            outline: none;
+        }
+
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .filter-dropdown select {
+            padding: 1rem 3rem 1rem 1.5rem;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg-solid);
+            color: var(--text-main);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2rem;
+            box-shadow: var(--shadow-sm);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Library
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="catalogue.html">Catalogue</a></li>
+                    <li><a href="borrow.html">Borrow</a></li>
+                    <li><a href="return.html">Return</a></li>
+                    <li><a href="recommend.html">Recommend</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="catalogue-header">
+            <h2>Book Catalogue</h2>
+            <p>Explore our extensive collection of digital and physical books.</p>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="catalogue-search" placeholder="Search by title or author...">
+            </div>
+            <select id="category-filter"
+                style="padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                <option value="all">All Categories</option>
+                <option value="Fiction">Fiction</option>
+                <option value="Self-Help">Self-Help</option>
+                <option value="Sci-Fi">Sci-Fi</option>
+            </select>
+        </div>
+
+        <div class="table-container">
+            <table id="catalogue-table">
+                <thead>
+                    <tr>
+                        <th>Book Details</th>
+                        <th>Author</th>
+                        <th>Category</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="catalogue-body">
+                    <!-- Dynamic Content -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-bottom">
+                &copy; 2026 Library. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const catalogueBody = document.getElementById('catalogue-body');
+        const searchInput = document.getElementById('catalogue-search');
+        const categoryFilter = document.getElementById('category-filter');
+
+        function renderTable(books) {
+            catalogueBody.innerHTML = books.map(book => `
+                <tr>
+                    <td>
+                        <div class="book-title-cell">
+                            <img src="${book.image}" alt="">
+                            <div>
+                                <div style="font-weight: 600;">${book.title}</div>
+                                <div style="font-size: 0.8rem; color: var(--text-muted);">ISBN: 978-3-16-148410-${book.id}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>${book.author}</td>
+                    <td>${book.category}</td>
+                    <td><span class="status-badge ${book.status === 'Available' ? 'status-available' : 'status-borrowed'}">${book.status}</span></td>
+                    <td>
+                        <a href="borrow.html?id=${book.id}" class="action-link" ${book.status !== 'Available' ? 'style="pointer-events:none; opacity:0.5"' : ''}>Borrow</a>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function filterBooks() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const categoryTerm = categoryFilter.value;
+            const books = getBooks();
+
+            const filtered = books.filter(book => {
+                const matchesSearch = book.title.toLowerCase().includes(searchTerm) ||
+                    book.author.toLowerCase().includes(searchTerm);
+                const matchesCategory = categoryTerm === 'all' || book.category === categoryTerm;
+                return matchesSearch && matchesCategory;
+            });
+
+            renderTable(filtered);
+        }
+
+        searchInput.addEventListener('input', filterBooks);
+        categoryFilter.addEventListener('change', filterBooks);
+
+        // Initial render
+        renderTable(getBooks());
+    </script>
+</body>
+
+</html>

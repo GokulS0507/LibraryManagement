@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommend | Library</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Recommend Page - 2026 Modern UI */
+        .recommend-container {
+            max-width: 650px;
+            margin: 4rem auto;
+            padding: 3rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .recommend-container h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.75rem;
+        }
+
+        .recommend-container>p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        /* Enhanced Star Rating */
+        .star-rating {
+            display: flex;
+            gap: 0.75rem;
+            margin: 1.5rem 0 2rem;
+            cursor: pointer;
+        }
+
+        .star-rating .star-icon {
+            font-size: 2.5rem;
+            color: #e2e8f0;
+            transition: var(--transition-bounce);
+            display: inline-block;
+        }
+
+        .star-rating .star-icon:hover {
+            color: #fbbf24;
+            transform: scale(1.3) rotate(10deg);
+            text-shadow: 0 0 20px rgba(251, 191, 36, 0.6);
+        }
+
+        .star-rating .star-icon.active {
+            color: #fbbf24;
+            text-shadow: 0 0 15px rgba(251, 191, 36, 0.5);
+        }
+
+        .form-group textarea {
+            width: 100%;
+            padding: 1.25rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-main);
+            min-height: 130px;
+            font-size: 1rem;
+            transition: var(--transition);
+            resize: vertical;
+        }
+
+        .form-group textarea:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            outline: none;
+        }
+
+        .form-group textarea::placeholder {
+            color: var(--text-muted);
+        }
+
+        /* Book title input override */
+        .form-group input[type="text"] {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .form-group input[type="text"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            outline: none;
+        }
+
+        .form-group input[type="text"]::placeholder {
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Library
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="catalogue.html">Catalogue</a></li>
+                    <li><a href="borrow.html">Borrow</a></li>
+                    <li><a href="return.html">Return</a></li>
+                    <li><a href="recommend.html">Recommend</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="recommend-container">
+            <h2>Recommend a Book</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Loved a book? Share it with the community!</p>
+
+            <form id="recommend-form">
+                <div class="form-group">
+                    <label>Book Title</label>
+                    <input type="text" placeholder="Enter book title" required
+                        style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border-color);">
+                </div>
+
+                <div class="form-group">
+                    <label>How would you rate it?</label>
+                    <div class="star-rating" id="star-rating-system">
+                        <span class="star-icon" data-value="1">★</span>
+                        <span class="star-icon" data-value="2">★</span>
+                        <span class="star-icon" data-value="3">★</span>
+                        <span class="star-icon" data-value="4">★</span>
+                        <span class="star-icon" data-value="5">★</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Why do you recommend it?</label>
+                    <textarea placeholder="Write a brief description or reason for recommendation..."
+                        required></textarea>
+                </div>
+
+                <button type="submit" class="btn-borrow-submit"
+                    style="width: 100%; padding: 1rem; background: var(--primary-color); color: #fff; border-radius: 8px; font-weight: 600; margin-top: 1rem;">Submit
+                    Recommendation</button>
+            </form>
+        </div>
+
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Recent Recommendations</h2>
+        </div>
+        <div class="dashboard-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Rating</th>
+                        <th>Recommendation</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody id="recommendations-table-body">
+                    <!-- Dynamic -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const recommendations = getRecommendations();
+            const recommendationsTableBody = document.getElementById('recommendations-table-body');
+
+            if (recommendations.length === 0) {
+                recommendationsTableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 2rem; color: var(--text-muted);">No recommendations yet. Be the first!</td></tr>';
+            } else {
+                recommendationsTableBody.innerHTML = recommendations.map(rec => `
+                    <tr>
+                        <td style="font-weight: 600;">${rec.title}</td>
+                        <td>${generateStars(rec.rating)}</td>
+                        <td style="font-size: 0.9rem; color: var(--text-light);">${rec.description}</td>
+                        <td style="font-size: 0.8rem;">${rec.date}</td>
+                    </tr>
+                `).join('');
+            }
+        });
+
+        const stars = document.querySelectorAll('.star-icon');
+        let selectedRating = 0;
+
+        stars.forEach(star => {
+            star.addEventListener('mouseover', function () {
+                highlightStars(this.dataset.value);
+            });
+            star.addEventListener('mouseout', function () {
+                highlightStars(selectedRating);
+            });
+            star.addEventListener('click', function () {
+                selectedRating = this.dataset.value;
+                highlightStars(selectedRating);
+            });
+        });
+
+        function highlightStars(count) {
+            stars.forEach(star => {
+                if (star.dataset.value <= count) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+
+        document.getElementById('recommend-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (selectedRating === 0) {
+                alert('Please provide a star rating.');
+                return;
+            }
+
+            const title = e.target.querySelector('input[type="text"]').value;
+            const description = e.target.querySelector('textarea').value;
+
+            addRecommendation({
+                title,
+                rating: selectedRating,
+                description
+            });
+
+            alert('Thank you for your recommendation! It has been saved.');
+            window.location.reload(); // Reload to show updated table
+        });
+    </script>
+</body>
+
+</html>

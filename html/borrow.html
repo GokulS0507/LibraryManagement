@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrow Books | Library</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Borrow Page - 2026 Modern UI */
+        .borrow-container {
+            max-width: 550px;
+            margin: 5rem auto;
+            padding: 3rem;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .borrow-container h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Select dropdown styling */
+        #book-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1.2rem;
+            padding-right: 3rem;
+        }
+
+        #book-select option {
+            background: var(--bg-secondary);
+            color: var(--text-main);
+            padding: 0.5rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="../index.html" class="logo">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                    </svg>
+                    Library
+                </a>
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="catalogue.html">Catalogue</a></li>
+                    <li><a href="borrow.html">Borrow</a></li>
+                    <li><a href="return.html">Return</a></li>
+                    <li><a href="recommend.html">Recommend</a></li>
+                </ul>
+                <div class="menu-toggle">☰</div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="borrow-container">
+            <h2 style="margin-bottom: 1.5rem;">Borrow a Book</h2>
+            <form id="borrow-form">
+                <div class="form-group">
+                    <label for="book-select">Select Book</label>
+                    <select id="book-select" required>
+                        <option value="">Choose a book...</option>
+                        <!-- Dynamic -->
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="borrow-date">Borrow Date</label>
+                        <input type="date" id="borrow-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="return-date">Expected Return</label>
+                        <input type="date" id="return-date" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="user-name">Your Name</label>
+                    <input type="text" id="user-name" placeholder="John Doe" required>
+                </div>
+                <button type="submit" class="btn-borrow-submit">Confirm Borrowing</button>
+            </form>
+        </div>
+
+        <div class="section-header" style="margin-top: 4rem;">
+            <h2>Active Loans</h2>
+        </div>
+        <div class="dashboard-table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Book Title</th>
+                        <th>Borrower</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="loans-table-body">
+                    <!-- Dynamic -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bookSelect = document.getElementById('book-select');
+            const books = getBooks();
+            const loans = getLoans();
+
+            // Populate select
+            books.filter(b => b.status === 'Available').forEach(book => {
+                const opt = document.createElement('option');
+                opt.value = book.id;
+                opt.textContent = book.title;
+                bookSelect.appendChild(opt);
+            });
+
+            // Populate Loans Table
+            const loansTableBody = document.getElementById('loans-table-body');
+            if (loans.length === 0) {
+                loansTableBody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 2rem; color: var(--text-muted);">No active loans found.</td></tr>';
+            } else {
+                loansTableBody.innerHTML = loans.map(loan => `
+                    <tr>
+                        <td>${loan.bookTitle}</td>
+                        <td>${loan.borrower}</td>
+                        <td>${loan.issueDate}</td>
+                        <td>${loan.dueDate}</td>
+                        <td><span class="status-badge status-available">Active</span></td>
+                    </tr>
+                `).join('');
+            }
+
+            // Pre-select if ID in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const bookId = urlParams.get('id');
+            if (bookId) {
+                const book = books.find(b => b.id == bookId);
+                if (book && book.status === 'Available') {
+                    bookSelect.value = bookId;
+                }
+            }
+
+            // Set min dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('borrow-date').min = today;
+            document.getElementById('borrow-date').value = today;
+
+            const borrowForm = document.getElementById('borrow-form');
+            borrowForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const bDateStr = document.getElementById('borrow-date').value;
+                const rDateStr = document.getElementById('return-date').value;
+                const bDate = new Date(bDateStr);
+                const rDate = new Date(rDateStr);
+
+                if (rDate <= bDate) {
+                    alert('Return date must be after the borrow date.');
+                    return;
+                }
+
+                const selectedId = bookSelect.value;
+                const userName = document.getElementById('user-name').value;
+                const book = books.find(b => b.id == selectedId);
+
+                addLoan({
+                    bookId: selectedId,
+                    bookTitle: book.title,
+                    borrower: userName,
+                    issueDate: bDateStr,
+                    dueDate: rDateStr
+                });
+
+                alert('Book borrowed successfully! Please collect from the counter.');
+                window.location.reload(); // Reload to show updated table
+            });
+        });
+    </script>
+</body>
+
+</html>
